@@ -264,7 +264,7 @@ async function fetchLmTriggerWords(baseUrl: string) {
 
     for (const item of result.data.items) {
       const filePath = (item.folder && `${item.folder}/`) + item.file_name
-      triggerWords.set(withoutExt(filePath), item.civitai?.trainedWords ?? [])
+      triggerWords.set(filePath, item.civitai?.trainedWords ?? [])
     }
 
     totalPages = result.data.total_pages
